@@ -5,4 +5,4 @@
 - `metricas_120_modelos.csv`: métricas de los 120 modelos
 - `datos/`: medidas reales y predicciones (rutas relativas)
 
-Para reproducir: `jupyter nbconvert --to notebook --execute --inplace analisis.ipynb && jupyter nbconvert --to html analisis.ipynb --output index`
+Para reproducir: `jupyter nbconvert --to notebook --execute --inplace analisis.ipynb && jupyter nbconvert --to html analisis.ipynb --output index && python estilo.py`
