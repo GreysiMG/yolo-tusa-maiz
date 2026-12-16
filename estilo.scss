@@ -25,3 +25,5 @@ table.dataframe tbody tr:hover { background: #f5f8fb; }
 .cell-output-display img { max-width: 100%; border-radius: 4px; }
 .callout { border-radius: 6px; font-size: .95rem; }
 #TOC .nav-link.active { color: #1f4e79; }
+p, li, td, th, a, span:not([class^="co"]):not([class^="kw"]):not([class^="st"]):not([class^="fu"]):not([class^="dv"]):not([class^="op"]):not([class^="im"]):not([class^="cn"]):not([class^="bu"]), .callout, .quarto-title-meta-contents, .quarto-title-meta-heading { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; }
+code, pre, pre * { font-family: Consolas, "SFMono-Regular", Menlo, monospace !important; }
