@@ -3087,21 +3087,21 @@ vertical-align: -.125em;
 
 <body>
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" class="toc-active">
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Contenido</h2>
    
   <ul>
   <li><a href="#sección-1.-lectura-y-preparación-de-datos" id="toc-sección-1.-lectura-y-preparación-de-datos" class="nav-link active" data-scroll-target="#sección-1.-lectura-y-preparación-de-datos">Sección 1. Lectura y preparación de datos</a></li>
   <li><a href="#sección-2.-comparación-de-los-120-modelos" id="toc-sección-2.-comparación-de-los-120-modelos" class="nav-link" data-scroll-target="#sección-2.-comparación-de-los-120-modelos">Sección 2. Comparación de los 120 modelos</a></li>
   <li><a href="#sección-3.-selección-del-mejor-modelo" id="toc-sección-3.-selección-del-mejor-modelo" class="nav-link" data-scroll-target="#sección-3.-selección-del-mejor-modelo">Sección 3. Selección del mejor modelo</a></li>
-  <li><a href="#sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión" id="toc-sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión" class="nav-link" data-scroll-target="#sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión">Sección 4. Comparación con el modelo del artículo y conclusión</a>
-  <ul class="collapse">
+  <li><a href="#sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión" id="toc-sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión" class="nav-link" data-scroll-target="#sección-4.-comparación-con-el-modelo-del-artículo-y-conclusión">Sección 4. Comparación con el modelo del artículo y conclusión</a></li>
   <li><a href="#conclusión" id="toc-conclusión" class="nav-link" data-scroll-target="#conclusión">Conclusión</a></li>
-  </ul></li>
   </ul>
 </nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
 <main class="content" id="quarto-document-content">
 
@@ -4015,14 +4015,14 @@ Configuraciones donde las repeticiones difieren en n: 0 de 40</code></pre>
 </div>
 </div>
 </div>
-<section id="conclusión" class="level3">
-<h3 class="anchored" data-anchor-id="conclusión">Conclusión</h3>
+</section>
+<section id="conclusión" class="level2">
+<h2 class="anchored" data-anchor-id="conclusión">Conclusión</h2>
 <p><strong>¿Por qué v8-s-1-100?</strong> Detecta la tusa en las <strong>30 fotos</strong> y, de los 48 modelos que cumplen esa condición, tiene el R² promedio más alto (0,936). Las repeticiones 2 y 3 dan exactamente los mismos valores, así que el ganador es en realidad la configuración <strong>YOLOv8-small con 100 épocas</strong>; se reporta la repetición 1.</p>
 <p><strong>¿Es mejor que el del artículo (v11-m-1-100)?</strong> Sí, sobre todo porque el modelo del artículo <strong>solo detecta 26 de las 30 tusas</strong>: en 4 fotos no da ninguna medida. Encima, sus métricas se calculan sobre 26 tusas y aun así son peores en <strong>ancho</strong> (R² 0,883 frente a 0,844; RMSE 0,279 frente a 0,317 cm). En <strong>largo</strong> los dos son casi iguales (R² 0,990 frente a 0,987). El artículo tiene un RMSE de largo un poco menor (0,715 frente a 0,745 cm), pero sin las 4 tusas que no detectó.</p>
 <p><strong>¿Qué variable se predice mejor?</strong> El <strong>largo</strong>: en los 120 modelos su R² medio es 0,982, mientras que el del ancho es 0,826. El RMSE del largo es mayor en cm (0,73 frente a 0,35), pero eso pasa porque la tusa es mucho más larga que ancha. En error relativo el largo también sale mejor (5,2 % frente a 8,5 % en el modelo del artículo). Casi todo el error del largo es un desplazamiento constante, que se puede corregir calibrando.</p>
 <p><strong>¿Sobreestiman o subestiman?</strong> Hay un patrón claro en los 120 modelos: <strong>todos subestiman el largo</strong> (sesgo medio −0,66 cm) y <strong>todos sobreestiman el ancho</strong> (sesgo medio +0,28 cm). Puede ser que la caja de detección corte las puntas de la tusa y le sume algo de borde a lo ancho. Una corrección lineal sencilla reduciría bastante el RMSE.</p>
 <p><strong>Lo que más llama la atención:</strong> las <strong>tres repeticiones de cada configuración dan resultados idénticos</strong> (el rango del R² entre repeticiones es 0 en las 40 configuraciones, y el n coincide siempre). O sea, las “repeticiones” no aportan variabilidad: el entrenamiento parece determinista (misma semilla) o las predicciones se duplicaron. En la práctica hay <strong>40 modelos distintos, no 120</strong>. Otra observación: entrenar más épocas o usar una red más grande no mejora necesariamente la medición. El mejor es un modelo <em>small</em>, y varios modelos <em>large</em> y <em>x</em> pierden alguna tusa.</p>
-</section>
 </section>
 
 </main>
