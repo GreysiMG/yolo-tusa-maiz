@@ -1,13 +1,12 @@
 /*-- scss:defaults --*/
 $primary: #2f6b3a;
 $link-color: #2f6b3a;
-$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-sans-serif: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $body-color: #1f2a24;
 $code-block-bg: #f7f8f6;
 $code-block-border-color: #e1e6e2;
 
 /*-- scss:rules --*/
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 .quarto-title-banner { background: linear-gradient(120deg,#1f4d29 0%,#2f6b3a 60%,#6f8a2c 100%) !important; padding: 2.5rem 0 2rem; }
 .quarto-title-banner .title { font-weight: 700; letter-spacing: -.02em; }
 h2 { color: #2f6b3a; font-weight: 700; border-bottom: 2px solid #e6eee6; padding-bottom: .35rem; margin-top: 2.6rem; }
@@ -21,3 +20,4 @@ table.dataframe td, table.dataframe tbody th { padding: 5px 10px; border-bottom:
 table.dataframe tbody tr:nth-child(odd) { background: #fafbf9; }
 .cell-output-display img { border: 1px solid #e6eae6; border-radius: 8px; }
 .callout { border-radius: 8px; }
+body, .quarto-title-banner, h1, h2, h3, h4, .title, .subtitle, #TOC, .quarto-title-meta { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; }
