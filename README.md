@@ -8,7 +8,10 @@
 - `metricas_120_modelos.csv`: métricas de los 120 modelos
 - `datos/`: medidas reales y predicciones (rutas relativas)
 
-Para reproducir:
+Para reproducir (Python 3.10+, Quarto 1.4+):
+```
+pip install -r requirements.txt
+```
 ```
 jupyter nbconvert --to notebook --execute --inplace analisis.ipynb
 quarto render analisis.ipynb --output index.html
